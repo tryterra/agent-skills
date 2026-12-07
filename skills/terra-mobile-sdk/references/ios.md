@@ -6,10 +6,10 @@ The package is `https://github.com/tryterra/TerraiOS`; the module is `TerraSDK` 
 
 ## 1. Install
 
-Swift Package Manager only for anything after 2.3.0 (CocoaPods trunk becomes read-only on 2 December 2026). In Xcode, add the package with **Up to Next Major Version** from `2.3.1`, or:
+Swift Package Manager only for anything after 2.3.0 (CocoaPods trunk becomes read-only on 2 December 2026). In Xcode, add the package with **Up to Next Major Version** from `2.4.0`, or:
 
 ```swift
-.package(url: "https://github.com/tryterra/TerraiOS", from: "2.3.1")
+.package(url: "https://github.com/tryterra/TerraiOS", from: "2.4.0")
 ```
 
 Link the `TerraSDK` product into the app target. An app moving off CocoaPods removes `pod 'TerraiOS'` from its `Podfile`, runs `pod install`, then adds the package.

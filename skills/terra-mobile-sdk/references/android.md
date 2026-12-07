@@ -14,7 +14,7 @@ The Kotlin package is `co.tryterra.sdk` (1.x was `co.tryterra.terra`). The Maven
 
 ```kotlin
 dependencies {
-    implementation("co.tryterra:terra-android:2.3.1") // or the latest 2.x on Maven Central
+    implementation("co.tryterra:terra-android:2.4.0") // or the latest 2.x on Maven Central
 }
 ```
 
@@ -22,7 +22,7 @@ dependencies {
 
 The SDK's manifest declares no health permission and no component. Your app declares exactly what it uses.
 
-1. **One `<uses-permission>` per Health Connect permission behind each category or type you request.** Health Connect never grants an undeclared permission, refuses the whole sheet if one requested type is undeclared, and Play rejects declarations you do not use. Fetch the category table in the [Android SDK guide](https://docs.tryterra.co/mobile-sdks/android-sdk-2#configure-health-permissions) rather than guessing; `HealthConnectPermissions.readPermissions(categories)` and `HealthConnectTypes.readPermissions(types)` return the same lists for a test that keeps the manifest in step.
+1. **One `<uses-permission>` per Health Connect permission behind each category or type you request.** Health Connect never grants an undeclared permission, refuses the whole sheet if one requested type is undeclared, and Play rejects declarations you do not use. Fetch the category table in the [Android SDK guide](https://docs.tryterra.co/mobile-sdks/android-sdk-2#configure-health-permissions) rather than guessing; `HealthConnectPermissions.readPermissions(categories)` and `HealthConnectTypes.readPermissions(types)` return the same lists for a test that keeps the manifest in step. From 2.4.0, `DAILY` also needs `READ_EXERCISE`, `READ_OXYGEN_SATURATION` and `READ_VO2_MAX`, and `ACTIVITY` needs `READ_MINDFULNESS`.
 2. **Optional but usually wanted:** `android.permission.health.READ_HEALTH_DATA_IN_BACKGROUND` (background sync) and `android.permission.health.READ_HEALTH_DATA_HISTORY` (more than 30 days on the first sync). The permission sheet asks for them only if declared.
 3. **The privacy-policy screen, declared twice.** Without the alias, Android 14+ fails every read with "Incorrect health permission state":
 

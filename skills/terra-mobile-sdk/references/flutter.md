@@ -13,7 +13,7 @@ Apple Health on iOS, Health Connect and Samsung Health on Android. Sources: [Flu
 
 ```yaml
 dependencies:
-  terra_flutter_bridge: ^2.3.1
+  terra_flutter_bridge: ^2.4.0
 ```
 
 The package carries the iOS SDK and resolves `co.tryterra:terra-android` from Maven Central.
@@ -87,7 +87,7 @@ Future<void> connectHealth(String userId) async {
 - `createTerra` attaches to the native client built at launch; it does not build a second one. `tokenTimeout` defaults to 30 seconds.
 - Sources: `Source.health` or `Source.samsungHealth` (Android only; pass `source: Source.samsungHealth` to `permissions.request` too). `const EndUser.anonymous()` if the backend sends no `reference_id`.
 - Categories: `activity`, `body`, `daily`, `sleep`, `nutrition`, `menstruation`, and `athlete` on iOS. Heart rate needs `body` on iOS and `daily` on Android.
-- 2.3.0+: `terra.permissions.request(readTypes: [HealthDataType.steps, HealthDataType.heartRate, ...])` and `terra.permissions.typeStatus(HealthDataType.heartRate)`. Platform-only types (`exerciseTime`, `bmi` are iOS only) and any type for `Source.samsungHealth` fail with `bridge.unsupported_on_platform`.
+- 2.3.0+: `terra.permissions.request(readTypes: [HealthDataType.steps, HealthDataType.heartRate, ...])` and `terra.permissions.typeStatus(HealthDataType.heartRate)`. Platform-only types (`bmi`, `moveTime` are iOS only; `elevationGained`, `dietaryTransFat` are Android only) and any type for `Source.samsungHealth` fail with `bridge.unsupported_on_platform`.
 - iOS only, 2.3.0+: `await terra.permissions.requestClinicalRecords?.call()` (null on Android). Use the `terra-clinical-records` skill if installed.
 
 ## 5. Health checks and background
